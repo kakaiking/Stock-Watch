@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ... (your head content is fine, no changes needed) ... -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenya Investor Hub</title>
+    <!-- Modern Font from Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ... (your CSS is fine, no changes needed) ... */
+        :root {
+            --bg-color: #111827;
+            --surface-color: #1F2937;
+            --border-color: #374151;
+            --primary-text-color: #F9FAFB;
+            --secondary-text-color: #9CA3AF;
+            --accent-color: #2dd4bf;
+            --accent-hover-color: #5eead4;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--primary-text-color);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background-color: var(--surface-color);
+            padding: 2rem 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            color: var(--primary-text-color);
+            text-align: center;
+            font-weight: 700;
+            font-size: 2.25rem;
+            margin: 0 0 2rem 0;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 1rem;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .control-group label {
+            font-weight: 500;
+            color: var(--secondary-text-color);
+            font-size: 0.9rem;
+        }
+
+        .control-group select, #refresh-btn {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: #374151;
+            color: var(--primary-text-color);
+            font-size: 1rem;
+            font-family: var(--font-family);
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='%239CA3AF' class='w-6 h-6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+
+        .control-group select:hover, #refresh-btn:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(45, 212, 191, 0.3);
+        }
+        .control-group select:focus, #refresh-btn:focus {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        #refresh-btn {
+            background-color: var(--accent-color);
+            color: #111827;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            grid-column: 1 / -1;
+            width: 100%;
+        }
+        @media (min-width: 768px) {
+            #refresh-btn {
+                grid-column: auto;
+                width: auto;
+            }
+        }
+
+        #refresh-btn:hover {
+            background-color: var(--accent-hover-color);
+            color: #111827;
+        }
+
+        #status-line {
+            color: var(--secondary-text-color);
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .article-card {
+            display: block;
+            text-decoration: none;
+            background-color: #1F2937;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow-color);
+            border-color: var(--accent-color);
+        }
+
+        .article-title {
+            color: var(--primary-text-color);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .article-meta {
+            font-size: 0.9em;
+            color: var(--secondary-text-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .article-source {
+            background-color: #374151;
+            color: var(--accent-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .loader {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 0;
+            gap: 1rem;
+            color: var(--secondary-text-color);
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid var(--border-color);
+            border-top-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #pagination-controls { text-align: center; margin-top: 2rem; }
+        .page-btn {
+            padding: 10px 18px;
+            margin: 0 5px;
+            border: 1px solid var(--border-color);
+            background-color: transparent;
+            color: var(--secondary-text-color);
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+        }
+        .page-btn.active, .page-btn:hover {
+            background-color: var(--accent-color);
+            color: #111827;
+            border-color: var(--accent-color);
+        }
+
+        #back-to-top-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-color);
+            color: #111827;
+            border: none;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        #back-to-top-btn.visible {
+            display: flex;
+            opacity: 1;
+        }
+        #back-to-top-btn:hover {
+            background-color: var(--accent-hover-color);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kenya Investor Hub</h1>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="company-filter">Company</label>
+                <select id="company-filter"></select>
+            </div>
+            <div class="control-group">
+                <label for="source-filter">Source</label>
+                <select id="source-filter"></select>
+            </div>
+            <div class="control-group">
+                <label for="order-by">Order by</label>
+                <select id="order-by">
+                    <option value="desc">Date Descending</option>
+                    <option value="asc">Date Ascending</option>
+                </select>
+            </div>
+        </div>
+        <button id="refresh-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 1.2rem; height: 1.2rem;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0011.664 0l3.18-3.185m-7.523 0V4.5A2.25 2.25 0 0010.5 2.25h-5.25A2.25 2.25 0 002.75 4.5v12.75a2.25 2.25 0 002.25 2.25h10.5a2.25 2.25 0 002.25-2.25v-4.5" />
+            </svg>
+            <span id="refresh-btn-text">Refresh</span>
+        </button>
+
+        <div id="status-line"></div>
+        <div id="news-container"></div>
+        <div id="pagination-controls"></div>
+    </div>
+
+    <button id="back-to-top-btn" title="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" style="width: 1.5rem; height: 1.5rem;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+    </button>
+
+    <script>
+        // --- SCRIPT START --- (No changes to constants or selectors)
+        const NSE_COMPANIES = [
+            "Safaricom", "Equity Group", "KCB Group", "Co-operative Bank", "Absa Bank", "Starlink",
+            "Standard Chartered", "BAT Kenya", "EABL", "Bamburi Cement", "KenGen",
+            "Kenya Power", "Nation Media", "Jubilee Holdings", "Britam", "ICEA Lion",
+            "Centum", "I&M Group", "NCBA Group", "Diamond Trust Bank", "Kakuzi",
+            "Kenya Re", "Crown Paints", "TotalEnergies", "Rubis Energy", "Umeme"
+        ].sort();
+
+        const newsContainer = document.getElementById('news-container');
+        const companyFilter = document.getElementById('company-filter');
+        const orderByFilter = document.getElementById('order-by');
+        const refreshBtn = document.getElementById('refresh-btn');
+        const refreshBtnText = document.getElementById('refresh-btn-text');
+        const paginationControls = document.getElementById('pagination-controls');
+        const sourceFilter = document.getElementById('source-filter');
+        const statusLine = document.getElementById('status-line');
+        const backToTopBtn = document.getElementById('back-to-top-btn');
+
+        let masterArticleList = [];
+        let displayedArticleList = [];
+        let currentPage = 1;
+        const articlesPerPage = 10;
+
+        // --- Functions are the same until fetchNews ---
+
+        function populateSourceFilter() {
+            const sources = new Set(masterArticleList.map(article => article.source));
+            const sortedSources = Array.from(sources).sort((a, b) => a.localeCompare(b));
+            let optionsHtml = '<option value="all">All Sources</option>';
+            sortedSources.forEach(source => optionsHtml += `<option value="${source}">${source}</option>`);
+            sourceFilter.innerHTML = optionsHtml;
+        }
+
+        function applyFiltersAndSorting() {
+            const selectedSource = sourceFilter.value;
+            const sortOrder = orderByFilter.value;
+            let filteredList = masterArticleList;
+            if (selectedSource !== 'all') {
+                filteredList = masterArticleList.filter(article => article.source === selectedSource);
+            }
+            displayedArticleList = [...filteredList].sort((a, b) => {
+                const dateA = a.pubDate ? new Date(a.pubDate) : new Date(0);
+                const dateB = b.pubDate ? new Date(b.pubDate) : new Date(0);
+                return sortOrder === 'desc' ? dateB - dateA : dateA - dateB;
+            });
+        }
+
+        function renderCurrentPage() {
+            const totalArticles = displayedArticleList.length;
+            if (totalArticles === 0) {
+                 newsContainer.innerHTML = '';
+                 paginationControls.innerHTML = '';
+                 statusLine.textContent = 'No articles found for this selection.';
+                 return;
+            }
+
+            const startIndex = (currentPage - 1) * articlesPerPage;
+            const endIndex = Math.min(startIndex + articlesPerPage, totalArticles);
+            const paginatedArticles = displayedArticleList.slice(startIndex, endIndex);
+
+            statusLine.innerHTML = `Showing <b>${startIndex + 1} - ${endIndex}</b> of <b>${totalArticles}</b> articles.`;
+
+            let content = '';
+            paginatedArticles.forEach((article, index) => {
+                content += `
+                <a href="${article.link}" target="_blank" rel="noopener noreferrer" class="article-card" style="animation-delay: ${index * 50}ms;">
+                    <div>
+                        <div class="article-title">${article.title}</div>
+                        <div class="article-meta">
+                            <span class="article-source">${article.source}</span>
+                            <span>${article.display_date}</span>
+                        </div>
+                    </div>
+                </a>`;
+            });
+            newsContainer.innerHTML = content;
+            renderPagination();
+        }
+
+        function renderPagination() {
+            paginationControls.innerHTML = '';
+            const totalPages = Math.ceil(displayedArticleList.length / articlesPerPage);
+            if (totalPages <= 1) return;
+            let content = '';
+            for (let i = 1; i <= totalPages; i++) {
+                content += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+            paginationControls.innerHTML = content;
+        }
+
+        window.goToPage = function(pageNumber) {
+            currentPage = pageNumber;
+            renderCurrentPage();
+            window.scrollTo(0, 0);
+        }
+        
+        // --- MODIFIED fetchNews function ---
+        async function fetchNews(force = false) {
+            refreshBtnText.textContent = 'Refreshing...';
+            refreshBtn.disabled = true;
+            statusLine.textContent = '';
+            paginationControls.innerHTML = '';
+            newsContainer.innerHTML = `
+                <div class="loader">
+                    <div class="spinner"></div>
+                    <p>Searching news sources for you...</p>
+                </div>`;
+
+            try {
+                const company = companyFilter.value;
+                let url = `/getnews?company=${encodeURIComponent(company)}`;
+                if (force) {
+                    url += '&force=true'; // Add the force parameter
+                }
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`Network response was not ok (${response.status})`);
+
+                masterArticleList = await response.json();
+
+                // Reset source filter to 'All' to avoid confusion, then repopulate
+                sourceFilter.value = 'all';
+                populateSourceFilter();
+
+                applyFiltersAndSorting();
+                currentPage = 1;
+                renderCurrentPage();
+
+            } catch (error) {
+                newsContainer.innerHTML = `<p class="loader">Failed to fetch news. Is the Python server running?<br><small>${error.message}</small></p>`;
+                console.error('Fetch error:', error);
+            } finally {
+                refreshBtnText.textContent = 'Refresh';
+                refreshBtn.disabled = false;
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // --- MODIFIED Event Listeners ---
+        document.addEventListener('DOMContentLoaded', () => {
+            let optionsHtml = '<option value="all">All (General Business)</option>';
+            NSE_COMPANIES.forEach(company => optionsHtml += `<option value="${company}">${company}</option>`);
+            companyFilter.innerHTML = optionsHtml;
+            sourceFilter.innerHTML = '<option value="all">All Sources</option>';
+            
+            // Changing company fetches from cache by default
+            companyFilter.addEventListener('change', () => fetchNews(false));
+            
+            // The refresh button forces a live fetch
+            refreshBtn.addEventListener('click', () => fetchNews(true));
+
+            const handleFilterChange = () => {
+                applyFiltersAndSorting();
+                currentPage = 1;
+                renderCurrentPage();
+            };
+
+            sourceFilter.addEventListener('change', handleFilterChange);
+            orderByFilter.addEventListener('change', handleFilterChange);
+            
+            // Initial load fetches from cache by default
+            fetchNews(false);
+        });
+    </script>
+</body>
+</html>
